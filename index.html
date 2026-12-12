@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Thrifenna Business Manager</title>
+<meta name="claude:search" content="Thrifenna হেনা, ফেব্রিক ও বুটিকের জন্য বাংলা বিজনেস ম্যানেজার অ্যাপ। জিন্স, কার্ডিগান, শার্টের মতো ক্যাটেগরি অনুযায়ী স্টক, খুচরা, পাইকারি, অনলাইন ও অফলাইন বিক্রি, ক্রয়, সাপ্লায়ার, গ্রাহক, বাকি, উইথড্র, মাসওয়ারি রিপোর্ট, খরচ, ক্ষতি, ইনভেস্ট ও লাভের হিসাব। মালিক ও কর্মচারীর আলাদা পিন। মেরুন ও সোনালি রঙের POS ও ইনভেন্টরি অ্যাপ।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf3e6;--card:#fffdf8;--ink:#2b1a1f;--mute:#85706f;--line:#eadfca;--mar:#6e1730;--mar2:#9a2a4c;--gold:#c9993a;--ok:#177a46;--bad:#b3261e;--soft:#f4e9d3;--sh:0 8px 28px rgba(110,23,48,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1013;--card:#26171b;--ink:#f6ece0;--mute:#b49a98;--line:#3a262b;--mar:#8f2442;--mar2:#b83a60;--gold:#e0b45a;--ok:#4ade80;--bad:#f87171;--soft:#33202a;--sh:0 8px 28px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#1a1013;--card:#26171b;--ink:#f6ece0;--mute:#b49a98;--line:#3a262b;--mar:#8f2442;--mar2:#b83a60;--gold:#e0b45a;--ok:#4ade80;--bad:#f87171;--soft:#33202a;--sh:0 8px 28px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px "Hind Siliguri",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+.main{max-width:1000px;margin:0 auto;padding:12px 14px 100px}
+.fade{animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:10px 12px;border-radius:18px;background:linear-gradient(135deg,var(--mar),var(--mar2));color:#fff;box-shadow:var(--sh)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold)}
+.brand b{font:italic 700 22px "Playfair Display",serif;display:block;line-height:1}
+.brand small{font-size:11px;opacity:.85;letter-spacing:.5px}
+.who{font-size:13px;text-align:right}
+.ghost{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:8px;padding:3px 9px;margin-left:6px;font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;padding:6px 2px;border-radius:12px;color:var(--mute);font-size:12px;transition:.2s}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--mar2);background:var(--soft);font-weight:700}
+@media(min-width:900px){nav{top:0;bottom:auto;right:auto;width:200px;height:100%;flex-direction:column;justify-content:flex-start;gap:6px;padding:90px 12px 12px;border-top:0;border-right:1px solid var(--line)}nav button{display:flex;gap:10px;align-items:center;font-size:16px;padding:12px;text-align:left}nav button span{font-size:20px}.main{margin-left:200px;max-width:none;padding:18px 28px 40px}}
+h2.hi{margin:6px 0 10px;font-size:19px}h3{margin:18px 0 8px;font-size:16px;color:var(--mar2)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.st,.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.st small,.box small{display:block;color:var(--mute);font-size:12px}
+.st b,.box b{font-size:21px}
+.st.g{background:linear-gradient(135deg,var(--mar),var(--mar2));color:#fff;border:0}.st.g small{color:#f3d9de}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:10px 12px;cursor:pointer;transition:.2s}
+.cat:active{transform:scale(.96)}.cat.on{background:var(--soft);border-color:var(--mar2)}
+.cat span{display:block;font-weight:600}.cat b{font-size:20px;color:var(--mar2)}.cat small{color:var(--mute)}
+.seg{display:flex;gap:6px;margin:6px 0 10px}
+.seg button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:600}
+.seg button.on{background:var(--mar);color:#fff;border-color:var(--mar)}
+.in{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;margin:4px 0 8px}
+.in:focus{outline:2px solid var(--gold)}
+label{font-size:13px;color:var(--mute)}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--mar),var(--mar2));color:#fff;font-weight:700;font-size:17px;box-shadow:var(--sh);margin-top:8px;transition:.15s}
+.btn:active{transform:scale(.97)}.btn.sm{width:auto;padding:9px 14px;font-size:14px;margin:0}
+.btn.gold{background:linear-gradient(135deg,#b8862b,var(--gold))}
+.row,.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pc{display:block}.pt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pt small,.row small{display:block;color:var(--mute);font-size:12px}
+.pr{font-size:13px;color:var(--mute);margin:6px 0}
+.q{background:var(--soft);color:var(--mar2);padding:4px 10px;border-radius:20px;font-weight:700;white-space:nowrap}.q.lo{background:var(--bad);color:#fff}
+.ac{display:flex;gap:6px;flex-wrap:wrap}
+.ac button,.mini{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:6px 11px;font-size:13px}
+.dl,.mini.dl{color:var(--bad)}
+.r{text-align:right}.r .mini{margin:4px 0 0 4px}
+.empty{text-align:center;color:var(--mute);padding:16px}
+.hero{background:linear-gradient(135deg,var(--mar),var(--mar2));color:#fff;border-radius:20px;padding:18px;text-align:center;margin-bottom:10px;box-shadow:var(--sh)}
+.hero b{display:block;font-size:34px}.hero small{opacity:.85}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--soft);font-weight:700}
+.sum{background:var(--soft);border-radius:14px;padding:12px;margin:8px 0}
+.sum div{display:flex;justify-content:space-between;padding:2px 0}.sum .t{font-size:20px;font-weight:700;color:var(--mar2)}
+.bd{position:fixed;inset:0;background:rgba(20,5,10,.55);z-index:20;animation:fd .2s}
+.sh{position:fixed;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));z-index:21;animation:sl .3s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
+.gr{width:44px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 8px}
+@keyframes sl{from{transform:translateY(100%)}to{transform:none}}@keyframes fd{from{opacity:0}}
+.tst{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:30px;z-index:40;animation:up .25s}
+.lg{max-width:360px;margin:0 auto;padding:40px 20px;text-align:center;animation:up .5s}
+.lg img{width:150px;height:150px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 6px var(--soft),var(--sh)}
+.lg h1{font:italic 700 38px "Playfair Display",serif;color:var(--mar2);margin:14px 0 0}
+.lg p{letter-spacing:2px;font-size:12px;color:var(--mute);margin:0 0 18px}
+.lg small{display:block;color:var(--mute);margin-top:14px}
+.pin{text-align:center;font-size:22px;letter-spacing:8px}
+textarea.in{min-height:90px;font-size:12px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const LOGO="data:image/jpeg;base64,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";
+const K='thrifenna_v1';
+let D=null;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!D)D={cats:['জিন্স','কার্ডিগান','শার্ট','থ্রি-পিস','হেনা'].map((n,i)=>({id:'c'+i,name:n})),prods:[],sales:[],ents:[],pins:{o:'1234',s:'0000'}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+const S={ch:'offline',en:'',role:null,lr:'o',tab:'home',cart:[],st:'retail',per:'today',cf:'all',sheet:'',arm:'',f:{},bk:false};
+const isO=()=>S.role==='o';
+const $=s=>document.querySelector(s);
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sum=(a,f)=>a.reduce((x,y)=>x+(+f(y)||0),0);
+const bn=n=>(+n).toLocaleString('bn-BD',{maximumFractionDigits:2});
+const tk=n=>'৳'+bn(n);
+const td=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const v=id=>(document.getElementById(id)||{}).value||'';
+const fa=s=>s.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).trim();
+const cname=id=>(D.cats.find(c=>c.id===id)||{name:'—'}).name;
+const prod=id=>D.prods.find(p=>p.id===id);
+const pr=p=>S.st==='wholesale'&&p.wp>0?p.wp:p.rp;
+const inP=(d,p)=>p==='all'||(p==='today'?d===td():p.startsWith('m:')?d.slice(0,7)===p.slice(2):d.slice(0,7)===td().slice(0,7));
+const armT=k=>S.arm===k?'নিশ্চিত?':'মুছুন';
+function calc(p){const s=D.sales.filter(x=>inP(x.date,p)),e=D.ents.filter(x=>inP(x.date,p)),T=t=>sum(e.filter(x=>x.type===t),x=>x.amount);
+const sale=sum(s,x=>x.total),cogs=sum(s,x=>sum(x.items,i=>i.buy*i.qty)),ex=T('expense'),loss=T('loss'),inv=T('invest'),wd=T('withdraw'),on=sum(s.filter(x=>x.ch==='online'),x=>x.total),pc=D.purch.filter(x=>inP(x.date,p));
+return{s,e,pc,wd,on,off:sale-on,pcost:sum(pc,x=>x.cost*x.qty),n:s.length,sale,cogs,gross:sale-cogs,ex,loss,inv,net:sale-cogs-ex-loss}}
+const dueAll=()=>sum(D.sales,x=>x.total-x.paid);
+const supDue=()=>sum(D.purch,x=>x.cost*x.qty-x.paid);
+const sold=p=>sum(D.sales,s=>sum(s.items.filter(i=>i.pid===p.id),i=>i.qty)),bought=p=>sum(D.purch.filter(x=>x.pid===p.id),x=>x.qty);
+const custStat=n=>{const L=D.sales.filter(s=>s.cust===n);return{k:L.length,tot:sum(L,s=>s.total),due:sum(L,s=>s.total-s.paid)}};
+D.custs=D.custs||[];D.purch=D.purch||[];D.emps=D.emps||[{id:'e0',name:'কর্মচারী',pin:D.pins.s}];
+D.prods.forEach(p=>{if(p.open===undefined)p.open=p.qty+sold(p)-bought(p)});
+function toast(m){const t=document.createElement('div');t.className='tst';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+function sheet(t,b){S.sheet=`<div class="bd" data-a="close"></div><div class="sh"><div class="gr"></div><h3 style="margin-top:4px">${t}</h3>${b}</div>`}
+const catCard=(c,on)=>`<div class="cat ${on?'on':''}" data-a="cf" data-i="${c.id}"><span>${E(c.name)}</span><b>${bn(sum(D.prods.filter(p=>p.cat===c.id),p=>p.qty))} <small>পিস</small></b></div>`;
+
+function vLogin(){return `<div class="lg"><img src="${LOGO}" alt="Thrifenna"><h1>Thrifenna</h1><p>HENNA | FABRIC | BOUTIQUE</p>
+<div class="seg"><button class="${S.lr==='o'?'on':''}" data-a="lr" data-i="o">মালিক</button><button class="${S.lr==='s'?'on':''}" data-a="lr" data-i="s">কর্মচারী</button></div>
+${S.lr==='s'?`<select class="in" id="eid">${D.emps.map(m=>`<option value="${m.id}">${E(m.name)}</option>`).join('')}</select>`:''}<input class="in pin" id="pin" type="password" inputmode="numeric" placeholder="পিন">
+<button class="btn" data-a="login">প্রবেশ করুন</button>
+<small>প্রথমবারের পিন: মালিক ১২৩৪, কর্মচারী ০০০০। সেটিং থেকে বদলে নিন।</small></div>`}
+
+function vHome(){const c=calc('today'),low=D.prods.filter(p=>p.qty<=(p.low??3));
+return `<h2 class="hi">আজকের সারসংক্ষেপ</h2><div class="stats">
+<div class="st g"><small>আজকের বিক্রি</small><b>${tk(c.sale)}</b></div>
+${isO()?`<div class="st"><small>আজকের নিট লাভ</small><b class="${c.net<0?'bad':'ok'}">${tk(c.net)}</b></div>`:`<div class="st"><small>আজ বিক্রির সংখ্যা</small><b>${bn(c.n)}</b></div>`}
+<div class="st"><small>মোট স্টক</small><b>${bn(sum(D.prods,p=>p.qty))} পিস</b></div>
+<div class="st"><small>বাকি পাওনা</small><b>${tk(dueAll())}</b></div><div class="st"><small>অফলাইন বিক্রি (আজ)</small><b>${tk(c.off)}</b></div><div class="st"><small>অনলাইন বিক্রি (আজ)</small><b>${tk(c.on)}</b></div></div>
+<h3>ক্যাটেগরি অনুযায়ী স্টক</h3><div class="cats">${D.cats.map(c=>catCard(c)).join('')}</div>
+${low.length?`<h3>⚠️ স্টক কম বা শেষ</h3>${low.map(p=>`<div class="row"><div><b>${E(p.name)}</b><small>${E(cname(p.cat))}</small></div><span class="q lo">${bn(p.qty)} পিস</span></div>`).join('')}`:''}
+<button class="btn" data-a="tab" data-i="sell">🛍️ নতুন বিক্রি করুন</button>`}
+
+function vStock(){const L=D.prods.filter(p=>S.cf==='all'||p.cat===S.cf);
+return `<div class="cats"><div class="cat ${S.cf==='all'?'on':''}" data-a="cf" data-i="all"><span>সব প্রডাক্ট</span><b>${bn(sum(D.prods,p=>p.qty))} <small>পিস</small></b></div>${D.cats.map(c=>catCard(c,S.cf===c.id)).join('')}</div>
+<div class="ac" style="margin:12px 0">${isO()?`<button class="btn sm" data-a="ap">＋ নতুন প্রডাক্ট</button><button class="btn sm gold" data-a="ac">＋ ক্যাটেগরি</button>${S.cf!=='all'&&!D.prods.some(p=>p.cat===S.cf)?`<button class="mini dl" data-a="dc">${S.arm==='dc'?'নিশ্চিত?':'ক্যাটেগরি মুছুন'}</button>`:''}`:''}</div>
+${L.length?L.map(p=>`<div class="pc"><div class="pt"><div><b>${E(p.name)}</b><small>${E(cname(p.cat))}</small></div><span class="q ${p.qty<=(p.low??3)?'lo':''}">${bn(p.qty)} পিস</span></div>
+<div class="pr">খুচরা ${tk(p.rp)} · পাইকারি ${tk(p.wp)}${isO()?` · কেনা ${tk(p.buy)}`:''}</div>
+<div class="pr">শুরুর স্টক ${bn(p.open)} + কেনা ${bn(bought(p))} − বিক্রি ${bn(sold(p))} = <b>${bn(p.qty)} পিস</b></div><div class="ac">${isO()?`<button data-a="stk" data-i="${p.id}">＋ ক্রয়</button><button data-a="ep" data-i="${p.id}">এডিট</button><button class="dl" data-a="dp" data-i="${p.id}">${armT('dp'+p.id)}</button>`:''}</div></div>`).join(''):'<div class="empty">এই ক্যাটেগরিতে কোনো প্রডাক্ট নেই'+(isO()?'। উপরে নতুন প্রডাক্ট যোগ করুন।':'')+'</div>'}`}
+
+function pList(){const q=(S.f.q||'').toLowerCase();const L=D.prods.filter(p=>p.qty>0&&(p.name+cname(p.cat)).toLowerCase().includes(q));
+return L.length?L.map(p=>`<div class="row"><div><b>${E(p.name)}</b><small>${E(cname(p.cat))} · স্টক ${bn(p.qty)}</small></div><div class="r"><b>${tk(pr(p))}</b><br><button class="mini" data-a="add" data-i="${p.id}">＋ যোগ</button></div></div>`).join(''):'<div class="empty">প্রডাক্ট পাওয়া যায়নি। স্টক ট্যাবে প্রডাক্ট যোগ করুন।</div>'}
+function totals(){const sub=sum(S.cart,i=>i.price*i.qty),disc=+S.f.disc||0,total=Math.max(0,sub-disc),paid=(S.f.paid===undefined||S.f.paid==='')?total:+S.f.paid;return{sub,disc,total,paid,due:total-paid}}
+function sumH(){const t=totals();return `<div>সাবটোটাল<b>${tk(t.sub)}</b></div><div>ডিসকাউন্ট<b>−${tk(t.disc)}</b></div><div class="t">মোট<b>${tk(t.total)}</b></div><div>বাকি<b class="${t.due>0?'bad':''}">${tk(Math.max(0,t.due))}</b></div>`}
+function vSell(){const tc=calc('today');
+return `<div class="seg"><button class="${S.ch==='offline'?'on':''}" data-a="ch" data-i="offline">🏬 অফলাইন</button><button class="${S.ch==='online'?'on':''}" data-a="ch" data-i="online">🌐 অনলাইন</button></div><div class="seg"><button class="${S.st==='retail'?'on':''}" data-a="st" data-i="retail">খুচরা</button><button class="${S.st==='wholesale'?'on':''}" data-a="st" data-i="wholesale">পাইকারি</button></div>
+<input class="in" data-k="q" placeholder="🔍 প্রডাক্ট খুঁজুন" value="${E(S.f.q||'')}"><div id="plist">${pList()}</div>
+<h3>🧺 কার্ট</h3>${S.cart.length?S.cart.map((c,i)=>`<div class="row"><div><b>${E(prod(c.pid).name)}</b><small>${tk(c.price)} প্রতি পিস</small></div><div class="qty"><button data-a="dec" data-i="${i}">−</button><b>${bn(c.qty)}</b><button data-a="inc" data-i="${i}">＋</button></div></div>`).join(''):'<div class="empty">কার্ট খালি। উপর থেকে প্রডাক্ট যোগ করুন।</div>'}
+<input class="in" data-k="cust" list="cl" placeholder="কাস্টমারের নাম (বাকি থাকলে জরুরি)" value="${E(S.f.cust||'')}"><datalist id="cl">${D.custs.map(c=>`<option value="${E(c.name)}">`).join('')}</datalist>
+<div class="ac"><div style="flex:1"><label>ডিসকাউন্ট ৳</label><input class="in" data-k="disc" type="number" inputmode="decimal" value="${E(S.f.disc||'')}"></div><div style="flex:1"><label>পেয়েছি ৳ (ফাঁকা = পুরো)</label><input class="in" data-k="paid" type="number" inputmode="decimal" value="${E(S.f.paid||'')}"></div></div>
+<div class="sum" id="sum">${sumH()}</div><button class="btn" data-a="done">✔ বিক্রি সম্পন্ন করুন</button>
+<h3>আজকের বিক্রি (${bn(tc.n)}টি)</h3>${saleRows(tc.s,false)}`}
+
+const saleRows=(L,edit)=>L.length?L.slice().sort((a,b)=>b.t-a.t).map(x=>`<div class="row"><div><b>${x.items.map(i=>E(i.name)+'×'+bn(i.qty)).join(', ')}</b><small>${x.date} · ${x.ch==='online'?'অনলাইন':'অফলাইন'} · ${x.type==='retail'?'খুচরা':'পাইকারি'}${x.cust?' · '+E(x.cust):''}</small>${x.total-x.paid>0?`<small class="bad">বাকি ${tk(x.total-x.paid)}</small>`:''}</div><div class="r"><b class="ok">${tk(x.total)}</b>${edit?`<br>${x.total-x.paid>0?`<button class="mini" data-a="pay" data-i="${x.id}">আদায়</button>`:''}<button class="mini dl" data-a="ds" data-i="${x.id}">${armT('ds'+x.id)}</button>`:''}</div></div>`).join(''):'<div class="empty">কিছু নেই</div>';
+
+function vBooks(){const c=calc(S.per),all=calc('all'),nm={today:'আজকের',month:'এই মাসের',all:'সব সময়ের'}[S.per];
+const sg=`<div class="seg">${[['today','আজ'],['month','এই মাস'],['all','সব'],['rep','মাসওয়ারি']].map(([k,l])=>`<button class="${S.per===k?'on':''}" data-a="per" data-i="${k}">${l}</button>`).join('')}</div>`;if(S.per==='rep')return sg+vRep();return sg+`
+<div class="hero"><small>${nm} নিট ${c.net<0?'ক্ষতি':'লাভ'}</small><b>${tk(Math.abs(c.net))}</b></div>
+<div class="grid"><div class="box"><small>মোট বিক্রি</small><b>${tk(c.sale)}</b></div><div class="box"><small>মালের কেনা দাম</small><b>${tk(c.cogs)}</b></div><div class="box"><small>বিক্রি থেকে লাভ</small><b class="${c.gross<0?'bad':''}">${tk(c.gross)}</b></div><div class="box"><small>খরচ</small><b>${tk(c.ex)}</b></div><div class="box"><small>ক্ষতি</small><b>${tk(c.loss)}</b></div><div class="box"><small>ইনভেস্ট</small><b>${tk(c.inv)}</b></div><div class="box"><small>মোট ইনভেস্ট</small><b>${tk(all.inv)}</b></div><div class="box"><small>উইথড্র</small><b>${tk(c.wd)}</b></div><div class="box"><small>অফলাইন বিক্রি</small><b>${tk(c.off)}</b></div><div class="box"><small>অনলাইন বিক্রি</small><b>${tk(c.on)}</b></div><div class="box"><small>মাল কেনা (ক্রয়)</small><b>${tk(c.pcost)}</b></div><div class="box"><small>নিট ইনভেস্ট (ইনভেস্ট − উইথড্র)</small><b>${tk(all.inv-all.wd)}</b></div><div class="box"><small>ইনভেস্টের তুলনায় লাভ</small><b class="${all.net<0?'bad':'ok'}">${all.inv>0?bn((all.net/all.inv*100).toFixed(1))+'%':'—'}</b></div></div>
+<div class="ac"><button class="btn sm" data-a="ent" data-i="expense">＋ খরচ</button><button class="btn sm gold" data-a="ent" data-i="loss">＋ ক্ষতি</button><button class="btn sm" data-a="ent" data-i="invest">＋ ইনভেস্ট</button><button class="btn sm gold" data-a="ent" data-i="withdraw">＋ উইথড্র</button></div>
+<h3>খরচ, ক্ষতি ও ইনভেস্ট</h3>${c.e.length?c.e.slice().sort((a,b)=>b.t-a.t).map(x=>`<div class="row"><div><b>${{expense:'খরচ',loss:'ক্ষতি',invest:'ইনভেস্ট',withdraw:'উইথড্র'}[x.type]}${x.note?' – '+E(x.note):''}</b><small>${x.date}</small></div><div class="r"><b class="${x.type==='invest'?'':'bad'}">${tk(x.amount)}</b><br><button class="mini dl" data-a="de" data-i="${x.id}">${armT('de'+x.id)}</button></div></div>`).join(''):'<div class="empty">কিছু নেই</div>'}
+<h3>বিক্রির তালিকা</h3>${saleRows(c.s,true)}`}
+
+function vSet(){return `<h3>পিন বদলান</h3><label>মালিকের পিন</label><input class="in" id="po" inputmode="numeric" placeholder="নতুন পিন (কমপক্ষে ৪ সংখ্যা)"><button class="btn" data-a="svpin">মালিকের পিন সেভ করুন</button><h3>কর্মচারী</h3>${D.emps.map(m=>`<div class="row"><div><b>${E(m.name)}</b><small>পিন: ${E(m.pin)}</small></div><button class="mini dl" data-a="de2" data-i="${m.id}">${armT('em'+m.id)}</button></div>`).join('')}<button class="btn sm" data-a="ne">＋ নতুন কর্মচারী</button>
+<h3>ব্যাকআপ</h3><p style="font-size:13px;color:var(--mute);margin:0">হিসাব এই ডিভাইসের ব্রাউজারেই জমা থাকে। অন্য ফোন বা পিসিতে নিতে ব্যাকআপ কপি করে সেখানে পেস্ট করুন।</p>
+<button class="btn sm gold" style="margin-top:8px" data-a="bk">ব্যাকআপ দেখান</button>${S.bk?`<textarea class="in" readonly onclick="this.select()">${E(JSON.stringify(D))}</textarea>`:''}
+<label style="display:block;margin-top:12px">ব্যাকআপ রিস্টোর (এখানে পেস্ট করুন)</label><textarea class="in" id="imp"></textarea><button class="btn sm" data-a="imp">রিস্টোর করুন</button>`}
+
+function prodForm(p){p=p||{};return `<label>নাম</label><input class="in" id="fn" value="${E(p.name||'')}" placeholder="যেমন: ব্লু স্কিনি জিন্স"><label>ক্যাটেগরি</label><select class="in" id="fc">${D.cats.map(c=>`<option value="${c.id}" ${(p.cat||S.cf)===c.id?'selected':''}>${E(c.name)}</option>`).join('')}</select>
+<div class="ac"><div style="flex:1"><label>কেনা দাম</label><input class="in" id="fb" type="number" inputmode="decimal" value="${p.buy??''}"></div><div style="flex:1"><label>খুচরা দাম</label><input class="in" id="fr" type="number" inputmode="decimal" value="${p.rp??''}"></div></div>
+<div class="ac"><div style="flex:1"><label>পাইকারি দাম</label><input class="in" id="fw" type="number" inputmode="decimal" value="${p.wp??''}"></div><div style="flex:1"><label>শুরুর স্টক (পিস)</label><input class="in" id="fq" type="number" inputmode="numeric" value="${p.qty??''}"></div></div>
+<label>কত পিসের নিচে নামলে সতর্ক করবে</label><input class="in" id="fl" type="number" inputmode="numeric" value="${p.low??3}"><button class="btn" data-a="svp" data-i="${p.id||''}">সেভ করুন</button>`}
+
+function vCust(){return `<div class="ac" style="margin-bottom:10px"><button class="btn sm" data-a="ncu">＋ নতুন গ্রাহক</button></div>${D.custs.length?D.custs.map(c=>{const t=custStat(c.name);return `<div class="row"><div><b>${E(c.name)}</b><small>${E(c.phone||'ফোন নেই')} · ${bn(t.k)} বার কিনেছেন</small><small>মোট কেনা ${tk(t.tot)}</small>${t.due>0?`<small class="bad">বাকি ${tk(t.due)}</small>`:''}</div><div class="r">${t.due>0?`<button class="mini" data-a="cp" data-i="${c.id}">আদায়</button>`:''}${isO()?`<button class="mini dl" data-a="dcu" data-i="${c.id}">${armT('dcu'+c.id)}</button>`:''}</div></div>`}).join(''):'<div class="empty">কোনো গ্রাহক নেই। বিক্রির সময় নাম লিখলে নিজে নিজে যোগ হবে।</div>'}`}
+function vBuy(){const L=D.purch.slice().sort((a,b)=>b.t-a.t);return `<div class="grid"><div class="box"><small>মোট ক্রয় (সব সময়)</small><b>${tk(sum(D.purch,x=>x.cost*x.qty))}</b></div><div class="box"><small>সাপ্লায়ারকে বাকি</small><b class="${supDue()>0?'bad':''}">${tk(supDue())}</b></div></div><button class="btn" data-a="nb">＋ নতুন ক্রয়</button><h3>ক্রয়ের তালিকা</h3>${L.length?L.map(x=>{const tt=x.cost*x.qty,d=tt-x.paid;return `<div class="row"><div><b>${E(x.name)} × ${bn(x.qty)}</b><small>${x.date}${x.sup?' · '+E(x.sup):''} · পিস ${tk(x.cost)}</small>${d>0?`<small class="bad">বাকি ${tk(d)}</small>`:''}</div><div class="r"><b>${tk(tt)}</b><br>${d>0?`<button class="mini" data-a="sp" data-i="${x.id}">পরিশোধ</button>`:''}<button class="mini dl" data-a="dq" data-i="${x.id}">${armT('dq'+x.id)}</button></div></div>`}).join(''):'<div class="empty">কোনো ক্রয় নেই</div>'}`}
+function vRep(){const ms=[...new Set([...D.sales,...D.ents,...D.purch].map(x=>x.date.slice(0,7)))].sort().reverse();
+return `<h3>মাসওয়ারি রিপোর্ট</h3>${ms.length?ms.map(m=>{const c=calc('m:'+m);return `<div class="pc"><div class="pt"><b>${m}</b><b class="${c.net<0?'bad':'ok'}">নিট ${tk(c.net)}</b></div><div class="pr">বিক্রি ${tk(c.sale)} (অফলাইন ${tk(c.off)} · অনলাইন ${tk(c.on)}) · কেনা দাম ${tk(c.cogs)} · বিক্রি থেকে লাভ ${tk(c.gross)}</div><div class="pr">খরচ ${tk(c.ex)} · ক্ষতি ${tk(c.loss)} · ক্রয় ${tk(c.pcost)} · ইনভেস্ট ${tk(c.inv)} · উইথড্র ${tk(c.wd)}</div></div>`}).join(''):'<div class="empty">কোনো তথ্য নেই</div>'}`}
+function render(){const A=$('#app');
+if(!S.role){A.innerHTML=vLogin();return}
+const tabs=[['home','🏠','হোম'],['sell','🛍️','বিক্রি'],['stock','📦','স্টক'],['cust','👥','গ্রাহক'],...(isO()?[['buy','🧾','ক্রয়'],['books','📒','হিসাব'],['set','⚙️','সেটিং']]:[])];
+const V={home:vHome,sell:vSell,stock:vStock,cust:vCust,buy:vBuy,books:vBooks,set:vSet}[S.tab]();
+A.innerHTML=`<nav>${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-i="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('')}</nav>
+<div class="main"><header class="top"><div class="brand"><img src="${LOGO}" alt=""><div><b>Thrifenna</b><small>BUSINESS MANAGER</small></div></div><div class="who">${isO()?'মালিক':'কর্মচারী'}<button class="ghost" data-a="logout">বের হন</button></div></header><main class="fade">${V}</main></div>${S.sheet}`}
+
+function act(a,i){switch(a){
+case 'lr':S.lr=i;break;
+case 'login':{const p=fa(v('pin'));if(S.lr==='o'&&p===D.pins.o){S.role='o'}else if(S.lr==='s'){const m=D.emps.find(x=>x.id===v('eid'));if(m&&m.pin===p){S.role='s';S.en=m.name}else return toast('পিন ভুল হয়েছে')}else return toast('পিন ভুল হয়েছে');S.tab='home';break}
+case 'logout':S.role=null;S.cart=[];break;
+case 'tab':S.tab=i;S.arm='';S.sheet='';break;
+case 'cf':S.cf=i;S.tab='stock';S.arm='';break;
+case 'per':S.per=i;break;
+case 'close':S.sheet='';break;
+case 'ac':sheet('নতুন ক্যাটেগরি','<input class="in" id="cn" placeholder="যেমন: ওড়না, শাড়ি, প্যান্ট"><button class="btn" data-a="svc">সেভ করুন</button>');break;
+case 'svc':{const n=v('cn').trim();if(!n)return toast('নাম লিখুন');D.cats.push({id:'c'+uid(),name:n});save();S.sheet='';break}
+case 'dc':if(S.arm==='dc'){D.cats=D.cats.filter(c=>c.id!==S.cf);S.cf='all';S.arm='';save()}else S.arm='dc';break;
+case 'ap':if(!D.cats.length)return toast('আগে ক্যাটেগরি যোগ করুন');sheet('নতুন প্রডাক্ট',prodForm());break;
+case 'ep':sheet('প্রডাক্ট এডিট',prodForm(prod(i)));break;
+case 'svp':{const n=v('fn').trim();if(!n)return toast('নাম লিখুন');const o={name:n,cat:v('fc'),buy:+v('fb')||0,rp:+v('fr')||0,wp:+v('fw')||0,qty:Math.max(0,+v('fq')||0),low:+v('fl')||0};
+if(i){const p=prod(i);o.open=p.open+o.qty-p.qty;Object.assign(p,o)}else D.prods.push({id:uid(),...o,open:o.qty});save();S.sheet='';toast('সেভ হয়েছে');break}
+case 'dp':if(S.arm==='dp'+i){D.prods=D.prods.filter(p=>p.id!==i);S.cart=S.cart.filter(c=>c.pid!==i);S.arm='';save()}else S.arm='dp'+i;break;
+case 'st':S.st=i;S.cart.forEach(c=>c.price=pr(prod(c.pid)));break;
+case 'add':{const p=prod(i),c=S.cart.find(x=>x.pid===i);if(c){if(c.qty>=p.qty)return toast('স্টকে আর নেই');c.qty++}else S.cart.push({pid:i,qty:1,price:pr(p)});break}
+case 'inc':{const c=S.cart[i];if(c.qty>=prod(c.pid).qty)return toast('স্টকে আর নেই');c.qty++;break}
+case 'dec':{S.cart[i].qty--;if(S.cart[i].qty<1)S.cart.splice(i,1);break}
+case 'done':{if(!S.cart.length)return toast('কার্ট খালি');const t=totals();if(t.due>0&&!(S.f.cust||'').trim())return toast('বাকি থাকলে কাস্টমারের নাম দিন');
+const items=S.cart.map(c=>{const p=prod(c.pid);p.qty-=c.qty;return{pid:p.id,name:p.name,cat:p.cat,qty:c.qty,price:c.price,buy:p.buy}});
+const cn=(S.f.cust||'').trim();if(cn&&!D.custs.some(c=>c.name===cn))D.custs.push({id:uid(),name:cn,phone:''});D.sales.push({id:uid(),date:td(),items,type:S.st,cust:cn,disc:t.disc,total:t.total,paid:Math.min(t.paid,t.total),by:S.role==='o'?'মালিক':S.en,ch:S.ch,t:Date.now()});
+save();S.cart=[];S.f.cust=S.f.disc=S.f.paid='';toast('বিক্রি সেভ হয়েছে ✔');break}
+case 'ent':S.f.et=i;sheet({expense:'নতুন খরচ',loss:'নতুন ক্ষতি',invest:'নতুন ইনভেস্ট',withdraw:'নতুন উইথড্র (মালিকের তোলা টাকা)'}[i],`<label>টাকা</label><input class="in" id="ea" type="number" inputmode="decimal"><label>কিসের জন্য</label><input class="in" id="en" placeholder="যেমন: দোকান ভাড়া, নষ্ট কাপড়"><label>তারিখ</label><input class="in" id="ed" type="date" value="${td()}"><button class="btn" data-a="sve">সেভ করুন</button>`);break;
+case 'sve':{const m=+v('ea');if(!(m>0))return toast('টাকার অঙ্ক লিখুন');D.ents.push({id:uid(),type:S.f.et,amount:m,note:v('en').trim(),date:v('ed')||td(),t:Date.now()});save();S.sheet='';break}
+case 'de':if(S.arm==='de'+i){D.ents=D.ents.filter(x=>x.id!==i);S.arm='';save()}else S.arm='de'+i;break;
+case 'ds':if(S.arm==='ds'+i){const x=D.sales.find(s=>s.id===i);x.items.forEach(t=>{const p=prod(t.pid);if(p)p.qty+=t.qty});D.sales=D.sales.filter(s=>s.id!==i);S.arm='';save()}else S.arm='ds'+i;break;
+case 'pay':{const x=D.sales.find(s=>s.id===i);S.f.pid=i;sheet('বাকি আদায়','<label>বাকি আছে '+tk(x.total-x.paid)+'। কত পেলেন?</label><input class="in" id="pa" type="number" inputmode="decimal"><button class="btn" data-a="svpay">সেভ করুন</button>');break}
+case 'svpay':{const x=D.sales.find(s=>s.id===S.f.pid),m=+v('pa');if(!(m>0))return toast('টাকা লিখুন');x.paid=Math.min(x.total,x.paid+m);save();S.sheet='';break}
+case 'svpin':{const o=fa(v('po')),s=fa(v('ps'));if(o){if(o.length<4)return toast('মালিকের পিন কমপক্ষে ৪ সংখ্যা');D.pins.o=o}if(s){if(s.length<4)return toast('কর্মচারীর পিন কমপক্ষে ৪ সংখ্যা');D.pins.s=s}save();toast('পিন সেভ হয়েছে');break}
+case 'ch':S.ch=i;break;
+case 'stk':case 'nb':{const o=D.prods.map(p=>`<option value="${p.id}" ${p.id===i?'selected':''}>${E(p.name)}</option>`).join('');if(!o)return toast('আগে প্রডাক্ট যোগ করুন');
+sheet('নতুন ক্রয় (স্টকে মাল তোলা)',`<label>প্রডাক্ট</label><select class="in" id="bp">${o}</select><div class="ac"><div style="flex:1"><label>কত পিস</label><input class="in" id="bq" type="number" inputmode="numeric"></div><div style="flex:1"><label>পিস প্রতি কেনা দাম</label><input class="in" id="bc" type="number" inputmode="decimal"></div></div><label>সাপ্লায়ার</label><input class="in" id="bs" placeholder="যার কাছ থেকে কিনলেন"><label>এখন কত টাকা দিলেন? (ফাঁকা = পুরো)</label><input class="in" id="bd" type="number" inputmode="decimal"><label>তারিখ</label><input class="in" id="bt" type="date" value="${td()}"><button class="btn" data-a="svb">সেভ করুন</button>`);break}
+case 'svb':{const p=prod(v('bp')),q=+v('bq'),c=+v('bc');if(!p||!(q>0)||v('bc')==='')return toast('পিস ও দাম লিখুন');const tot=q*c,pd=v('bd')===''?tot:Math.min(tot,+v('bd'));
+p.buy=Math.round((p.qty*p.buy+tot)/(p.qty+q)*100)/100;p.qty+=q;D.purch.push({id:uid(),date:v('bt')||td(),pid:p.id,name:p.name,qty:q,cost:c,sup:v('bs').trim(),paid:pd,t:Date.now()});save();S.sheet='';toast('ক্রয় সেভ হয়েছে');break}
+case 'dq':if(S.arm==='dq'+i){const x=D.purch.find(z=>z.id===i),p=prod(x.pid);if(p)p.qty=Math.max(0,p.qty-x.qty);D.purch=D.purch.filter(z=>z.id!==i);S.arm='';save()}else S.arm='dq'+i;break;
+case 'sp':{const x=D.purch.find(z=>z.id===i);S.f.spid=i;sheet('সাপ্লায়ারকে পরিশোধ','<label>বাকি '+tk(x.cost*x.qty-x.paid)+'। কত দিলেন?</label><input class="in" id="spa" type="number" inputmode="decimal"><button class="btn" data-a="svsp">সেভ করুন</button>');break}
+case 'svsp':{const x=D.purch.find(z=>z.id===S.f.spid),m=+v('spa');if(!(m>0))return toast('টাকা লিখুন');x.paid=Math.min(x.cost*x.qty,x.paid+m);save();S.sheet='';break}
+case 'ncu':sheet('নতুন গ্রাহক','<label>নাম</label><input class="in" id="cun"><label>ফোন</label><input class="in" id="cup" inputmode="tel"><button class="btn" data-a="svcu">সেভ করুন</button>');break;
+case 'svcu':{const n=v('cun').trim();if(!n)return toast('নাম লিখুন');if(D.custs.some(c=>c.name===n))return toast('এই নামে গ্রাহক আছে');D.custs.push({id:uid(),name:n,phone:v('cup').trim()});save();S.sheet='';break}
+case 'dcu':if(S.arm==='dcu'+i){D.custs=D.custs.filter(c=>c.id!==i);S.arm='';save()}else S.arm='dcu'+i;break;
+case 'cp':{const c=D.custs.find(x=>x.id===i);S.f.cid=i;sheet('বাকি আদায় – '+E(c.name),'<label>বাকি '+tk(custStat(c.name).due)+'। কত পেলেন?</label><input class="in" id="cpa" type="number" inputmode="decimal"><button class="btn" data-a="svcp">সেভ করুন</button>');break}
+case 'svcp':{const c=D.custs.find(x=>x.id===S.f.cid);let m=+v('cpa');if(!(m>0))return toast('টাকা লিখুন');D.sales.filter(s=>s.cust===c.name&&s.total>s.paid).sort((a,b)=>a.t-b.t).forEach(s=>{const d=Math.min(m,s.total-s.paid);s.paid+=d;m-=d});save();S.sheet='';toast('আদায় সেভ হয়েছে');break}
+case 'ne':sheet('নতুন কর্মচারী','<label>নাম</label><input class="in" id="enm"><label>পিন (কমপক্ষে ৪ সংখ্যা)</label><input class="in" id="epn" inputmode="numeric"><button class="btn" data-a="sne">সেভ করুন</button>');break;
+case 'sne':{const n=v('enm').trim(),p=fa(v('epn'));if(!n||p.length<4)return toast('নাম ও ৪ সংখ্যার পিন দিন');D.emps.push({id:uid(),name:n,pin:p});save();S.sheet='';break}
+case 'de2':if(S.arm==='em'+i){if(D.emps.length<2){S.arm='';return toast('কমপক্ষে একজন কর্মচারী থাকতে হবে')}D.emps=D.emps.filter(m=>m.id!==i);S.arm='';save()}else S.arm='em'+i;break;
+case 'bk':S.bk=true;break;
+case 'imp':try{const n=JSON.parse(v('imp'));if(!Array.isArray(n.cats)||!Array.isArray(n.prods))throw 0;D=n;save();toast('রিস্টোর হয়েছে')}catch(e){return toast('ব্যাকআপ সঠিক নয়')}break;
+}render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.i)});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.f[k]=e.target.value;if(k==='q')$('#plist').innerHTML=pList();if(k==='disc'||k==='paid')$('#sum').innerHTML=sumH()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pin')act('login')});
+render();
+</script>
+</body>
+</html>
